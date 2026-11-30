@@ -262,6 +262,25 @@ p{margin:0}
 .sec-h{font-family:var(--ff-barlow);font-weight:500;font-size:18px;line-height:28px}
 .sec{display:flex;flex-direction:column;gap:6px}
 .sec-sep{height:1px;background:var(--border-default);flex:none}
+/* Modal de atividade — Ementa e árvore de assuntos (Figma 4402:30557) */
+:root{--tree-line:#55595e;--tree-chev:#bcef44}
+.at-tree{display:flex;flex-direction:column}
+.at-row{display:flex;align-items:stretch}
+.at-row[hidden]{display:none}
+.at-tl{width:32px;flex:none;position:relative;color:var(--tree-line)}
+.at-tl svg{display:block}
+.at-tl.cont::after{content:"";position:absolute;left:11px;top:32px;bottom:0;width:1px;background:currentColor}
+.at-tx{flex:1;min-width:0;min-height:32px;display:flex;align-items:flex-start;gap:8px;padding:5px 0}
+.at-chev{display:flex;padding:4px;margin:-4px 0;border-radius:6px;color:var(--tree-chev);flex:none}
+.at-chev svg{transition:transform .15s}
+.at-chev[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.at-chev:hover{background:var(--surface-hover)}
+.at-tx .medium{font-weight:500}
+.em-conv{border:1px solid var(--border-default);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.em-leg{display:flex;flex-wrap:wrap;gap:4px 40px}
+.em-b{font-weight:600}
+.em-s{text-decoration:line-through}
+.em-g{color:var(--text-tertiary)}
 .rich{white-space:pre-wrap}
 .rich ul{margin:0;padding-left:21px;white-space:normal}
 .rich ul ul{padding-left:21px}
@@ -297,7 +316,7 @@ p{margin:0}
 .info-btn{display:flex;padding:3px 0;color:var(--text-tertiary);position:relative}
 .info-btn:hover{color:var(--text-primary)}
 .radios{display:flex;flex-direction:column;gap:8px}
-.radio{display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--grey-50)}
+.radio{display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--text-primary)}
 .radio input{position:absolute;opacity:0;pointer-events:none}
 .radio .r{width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none}
 .radio .r i{width:18px;height:18px;border-radius:999px;border:1px solid #4c5461}
@@ -1490,6 +1509,35 @@ html[data-theme="light"] .bnr-ic{color:#455a14}
 .cf-theme button{flex:1;display:flex;justify-content:center;padding:6px 0;border-radius:7px;border:1px solid transparent;color:var(--text-secondary)}
 .cf-theme button:hover{color:var(--text-primary)}
 .cf-theme button.on{background:var(--seg-on-bg);border-color:var(--seg-on-bd);color:var(--text-primary)}
+/* Configurações › Tema: seletor com prévias (Figma 1458:113738) */
+.cf-theme2{display:flex;gap:14px;align-items:center;flex:none}
+.cf-th{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;color:var(--text-primary)}
+.th-pv{position:relative;display:block;width:60px;height:50px;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;background:#424549}
+.cf-th.on .th-pv{border:2px solid var(--border-brand)}
+.cf-th:hover:not(.on) .th-pv{border-color:var(--text-tertiary)}
+.cf-th:focus-visible{outline:none}.cf-th:focus-visible .th-pv{outline:2px solid var(--border-brand);outline-offset:2px}
+.th-lbl{font-size:14px;line-height:22px}
+.th-bg{position:absolute;inset:0;overflow:hidden}
+.th-bg.dk{background:#424549}.th-bg.lt{background:#e2e3e5}
+.th-half{position:absolute;top:0;bottom:0;width:30px;overflow:hidden}
+.th-half.dk{left:0;background:#424549}.th-half.lt{left:30px;background:#ced0d3}
+.th-il{position:absolute;left:6px;top:6px;width:54px;height:44px;border-top-left-radius:2px;overflow:hidden}
+.th-il i,.th-il b{position:absolute;display:block}
+.th-bar{position:absolute;left:0;top:0;width:54px;height:10px}
+.th-bar i{left:5px;top:4px;width:9px;height:2px;border-radius:1px}
+.th-bar b{left:45px;top:3px;width:4px;height:4px;border-radius:50%}
+.th-tt{left:6px;top:14px;width:15px;height:2px;border-radius:1px}
+.th-card{position:absolute;left:6px;top:19px;width:36px;height:30px;border:1px solid;border-radius:3px;overflow:hidden}
+.th-lb{left:3px;top:3px;width:8px;height:2px;border-radius:1px}
+.th-ct{left:3px;top:7px;width:22px;height:2px;border-radius:1px}
+.th-pg{position:absolute;left:3px;top:12px;width:28px;height:2px;border-radius:1px;overflow:hidden}
+.th-pg i{left:0;top:0;width:18px;height:2px;border-radius:1px}
+.th-bt{left:3px;top:17px;width:10px;height:4px;border-radius:2px}
+.th-d{background:#0a0a0b}.th-d .th-bar{background:#1d1f20}.th-d .th-bar i{background:rgba(85,89,94,.5)}.th-d .th-bar b{background:#fff}
+.th-d .th-tt,.th-d .th-ct,.th-d .th-bt{background:#fff}.th-d .th-card{background:#0a0a0b;border-color:#424549}.th-d .th-lb,.th-d .th-pg{background:rgba(85,89,94,.5)}.th-d .th-pg i{background:#bcef44}
+.th-l{background:#fff}.th-l .th-bar{background:#f4f4f5}.th-l .th-bar i{background:rgba(206,208,211,.5)}.th-l .th-bar b{background:#0a0a0b}
+.th-l .th-tt,.th-l .th-ct,.th-l .th-bt{background:#0a0a0b}.th-l .th-card{background:#fff;border-color:#ced0d3}.th-l .th-lb,.th-l .th-pg{background:rgba(206,208,211,.5)}.th-l .th-pg i{background:#759d19}
+
 .cf-r .dd-wrap .select,.cf-r .sp-dd{width:220px}
 .tgl{width:40px;height:24px;background:var(--sw-off)}
 .tgl i{left:3px;top:3px;width:18px;height:18px;background:#fff}
@@ -1499,7 +1547,7 @@ html[data-theme="light"] .bnr-ic{color:#455a14}
 .stopwatch{position:sticky;top:0;z-index:20}
 /* Light mode — cores conferidas nos frames 5420:71811 (Meta) e 5420:254295 (Configurações) */
 :root{--input-bd:#424549;--btn-outline-bd:#424549;--progress-track:#424549;--surface-disabled:#55595e}
-html[data-theme="light"]{--input-bd:#b6b9bd;--btn-outline-bd:#b6b9bd;--progress-track:#e2e3e5;--surface-disabled:#b6b9bd}
+html[data-theme="light"]{--tree-line:#b6b9bd;--tree-chev:#759d19;--input-bd:#b6b9bd;--btn-outline-bd:#b6b9bd;--progress-track:#e2e3e5;--surface-disabled:#b6b9bd}
 .select,.apf-sel>button,.apf-search,.inp{border-color:var(--input-bd)}
 .select{background:var(--input-bg)}
 .btn-icon-outline,.btn.outline,.bi.outline{border-color:var(--btn-outline-bd)}
@@ -1539,6 +1587,36 @@ html[data-theme="light"] .apf-types button.dis .ico{color:#9fa2a8}
 .lm-foot{padding:24px;display:flex}
 .lm-go{flex:1}
 .lm-foot2{flex-direction:column;gap:12px}.lm-foot2 .lm-go{flex:none;width:100%}
+/* Heros das modais de Modo claro (Figma 5961:73870 e 5961:73957): fundo + duas elipses em gradiente radial */
+.lm-hero.h1{background:radial-gradient(circle 204.5px at -25.5px -26.5px,#424549 30%,#1d1f20 100%,transparent 100%),radial-gradient(circle 204.5px at 425.5px 159.5px,#424549 30%,#1d1f20 100%,transparent 100%),#424549}
+.lm-hero.h2{background:radial-gradient(circle 204.5px at -25.5px -26.5px,rgba(188,239,68,.3) 30%,#e2fca5 100%,transparent 100%),radial-gradient(circle 204.5px at 425.5px 159.5px,rgba(188,239,68,.3) 30%,#e2fca5 100%,transparent 100%),#759d19}
+.lm-hero.h1 .lm-x{color:#b6b9bd}.lm-hero.h1 .lm-x:hover{background:rgba(255,255,255,.1);color:#fff}
+.lm-hero.h2 .lm-x{color:#55595e}.lm-hero.h2 .lm-x:hover{background:rgba(255,255,255,.35);color:#000}
+.il-ct>*{flex-shrink:0}
+.il-ct2{flex:1;min-width:0;height:100%;position:relative;overflow:hidden}
+.il-tema{position:absolute;left:16px;top:50px;width:224px;height:104px;background:#fff;border:1px solid #ced0d3;border-radius:8px;overflow:hidden}
+.il-th{position:absolute;top:39px;width:56px;height:40px;border:1px solid #ced0d3;border-radius:6px;overflow:hidden}
+.il-th.on{border:2px solid #759d19;top:38px}
+.il-th.on{margin-left:-1px}
+.il-th-bg{position:absolute;inset:0;overflow:hidden}
+.il-th-sc{position:absolute;left:8px;top:8px;width:48px;height:32px;border-top-left-radius:2px;overflow:hidden}
+.il-th-sc i{position:absolute;left:0;top:0;width:48px;height:8px}
+.il-th-sc b{position:absolute;left:6px;top:14px;width:20px;height:4px;border-radius:2px}
+.il-half{position:absolute;left:0;top:0;width:27px;height:100%;overflow:hidden}
+.il-half .il-th-bg{width:56px}
+.il-half.r{left:27px;width:28px}
+/* Alerta "Chegou o Modo claro!" na Meta (Figma 6060:143483) */
+.lm-banner{display:flex;align-items:center;background:var(--banner-bg);border:1px solid var(--banner-bd);border-radius:12px;overflow:hidden;padding-right:14px}
+.lm-banner img{width:100px;height:80px;flex:none;object-fit:cover;display:block}
+.lm-banner .lb-tx{flex:1;min-width:0;padding:14px;display:flex;flex-direction:column;gap:2px}
+.lm-banner .lb-tx b{font-weight:500;color:var(--text-primary)}
+.lm-banner .lb-tx span{color:var(--text-secondary)}
+.lm-banner .lb-act{display:flex;align-items:center;gap:14px;flex:none}
+.lm-banner .lb-go{padding:6px 10px}
+.lm-banner .lb-x{display:flex;padding:11px;border-radius:8px;color:var(--text-secondary)}
+.lm-banner .lb-x:hover{background:var(--surface-hover);color:var(--text-primary)}
+@media (max-width:767px){.lm-banner{flex-wrap:wrap;padding:0 0 14px;align-items:flex-start;position:relative}.lm-banner img{width:80px;height:64px}.lm-banner .lb-tx{padding:10px 44px 0 12px}.lm-banner .lb-act{width:100%;padding:0 14px}.lm-banner .lb-go{flex:1}.lm-banner .lb-x{position:absolute;right:4px;top:4px}}
+
 .il{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:320px;height:180px;background:#fff;border-radius:10px 10px 0 0;display:flex;overflow:hidden}
 .il i{display:block;flex:none}
 .il-sb{width:64px;height:100%;flex:none;background:#f4f4f5;padding:12px 10px;display:flex;flex-direction:column;gap:7px}
@@ -1691,6 +1769,21 @@ const STATUS_BY_DOT = { green:'Concluída', grey:'Pendente', red:null };
 /* Conteúdo da atividade principal (modal 317:71988) */
 const MAIN_CONTENT = {
   assuntos: `Conceito de Tributo\nClassificação Doutrinária dos Tributos`,
+  /* Árvore de assuntos e ementa conforme Figma 4402:30557 (5420:121220 light · 4402:30914 dark) */
+  assuntosTree: [['Lógica de proposições', [
+    ['Proposições: definição, reconhecimento, princípios lógicos'],
+    ['Operadores lógicos (representação simbólica; diferença entre proposição simples e composta).'],
+    ['Tabela verdade das proposições compostas', [['Exercícios de "verdade/mentira"']]],
+    ['Ordem de precedência entre os conectivos'],
+    ['Condição necessária e suficiente'],
+    ['Tautologia, contradição e contingência'],
+    ['Equivalências lógicas (inclui negação de proposições compostas)'],
+    ['Álgebra de proposições'],
+    ['Lógica de argumentação', [['Argumentos - métodos decorrentes da tabela verdade'], ['Diagramas lógicos, Proposições categóricas, Negação de quantificadores']]],
+    ['Raciocínio Crítico', [['Argumentos Indutivos, argumentos por abdução.']]],
+  ]]],
+  ementa: [['s', 'Disposições Gerais sobre Obrigação tributária (conceito, obrigação principal e acessória).'], ['', ' '], ['b', 'Fato Gerador (arts. 114 a 118 do CTN)'], ['', '. '],
+    ['g', 'Sujeito: Ativo e Passivo (arts. 119 a 123 do CTN).'], ['', ' Solidariedade (arts. 124 e 125 do CTN). Capacidade Tributária (art. 126 do CTN). Domicílio Tributário (art. 127 do CTN). Responsabilidade Tributária (arts. 128 a 138 do CTN).']],
   materialTitle: 'Título: Concursos da Área Fiscal - Curso Básico de Direito Tributário',
   materialEditora: 'Editora: Estratégia',
   comandos: `<p>Olá, aluno guruja!</p><p>&nbsp;</p><p>Daremos início ao estudo de <span class="medium">Direito Tributário</span>!</p><p>&nbsp;</p><p>Trata-se de uma disciplina fundamental para a aprovação em concursos da área fiscal. Podemos ir além: quando você estiver trabalhando como auditor fiscal, estará sempre lidando com questões diretamente relacionadas ao direito tributário. Além de ela ser muito importante, por si só, este ramo do direito é base para o aprendizado da legislação tributária, que é outra disciplina indispensável. </p><p>&nbsp;</p><p>O direito tributário não é uma disciplina difícil, mas é rico em detalhes. Esse é mais um motivo para dar atenção total à matéria. Além disso, temos uma boa notícia: é uma matéria muito interessante, como em breve você descobrirá!</p><p>&nbsp;</p><p>Nosso programa seguirá o Curso do Estratégia "Concursos da Área Fiscal - Curso Básico de Direito Tributário". O curso é composto por videoaulas e material em PDF. Vamos basear nosso estudo no material escrito, visto ser um estudo mais ativo e dinâmico, favorecendo seu aprendizado. Caso você queira aprofundar algum assunto ou tenha dúvidas após o estudo do PDF, aí pode ser interessante assistir à videoaula correspondente, mas tome cuidado para não tornar isso uma prática recorrente.</p><p>&nbsp;</p><p>️Importante: para acessar o curso indicado, sugerimos a matrícula no PACOTE Curso Regular para Área Fiscal - Pacote Completo. Com essa matrícula, você também terá acesso aos cursos das demais disciplinas, bem como terá a certeza de estar usando a mesma versão do curso que estamos recomendando. Se você se matricular no curso de maneira isolada, há risco de ser uma outra versão do material, caso em que os comandos das atividades não terão correspondência com as aulas do curso. O passo a passo para se matricular nos materiais do Estratégia está explicado aqui: <a href="https://guruja.link/materiais-zerados" data-track="activity.content_link">https://guruja.link/materiais-zerados</a>.</p><p>&nbsp;</p><p>Ao longo dos estudos, além de estruturarmos nossa base com a TEORIA, teremos também atividades dos seguintes tipos:</p><ul><li>MAPEAMENTO: vamos mapear a cobrança das bancas de concursos a respeito dos assuntos estudados, por meio do estudo das questões do material em PDF;</li><li>QUESTÕES: vamos resolver questões anteriores para praticar o conhecimento adquirido na teoria;</li><li>REVISÕES: se não revisarmos, vamos esquecer o que foi estudado, e não queremos isso, certo?</li><li>TESTES: depois da teoria aprendida, praticada e revisada, nada melhor do que fazermos um teste, para verificarmos o que foi de fato aprendido e aqueles pontos que precisam de algum tipo de reforço.</li><li>LEI SECA: teremos o contato com a literalidade dos principais normativos para te auxiliar tanto no aprendizado, como também na memorização dos principais dispositivos.</li></ul><p>Durante seu estudo teórico, bem como da análise das questões anteriores, sugerimos que você vá grifando e anotando seu material, para guiar seu aprendizado, marcando aqueles pontos principais para o entendimento do conteúdo estudado. Depois de praticar com algumas questões, você pode dar início à montagem de um material de anotação (resumo), que será muito útil em momentos posteriores do seu estudo, principalmente nos momentos de revisão! 💡 Para saber mais a respeito de resumos/materiais de anotação, assista ao vídeo "Resumo: panorama geral" no nosso Guruflix 🎥🎬, na tela de Coordenadas, no menu esquerdo da sua área do aluno. </p><p>&nbsp;</p><p>Tudo entendido? Então vamos à atividade de hoje!</p><p>&nbsp;</p><p>Neste encontro, iniciaremos o estudo de tópicos básicos, mas muito importantes, como algumas noções introdutórias e, principalmente, o conceito de tributo. É absolutamente essencial entender bem o conceito de tributo, ok? As bancas cobram bastante essa definição!</p><p>&nbsp;</p><p>Cabe destacar que o próprio conceito de tributo está ligado a outros conceitos e princípios que serão estudados de forma mais aprofundada durante o decorrer da disciplina.</p><p>&nbsp;</p><p>Vamos juntos? 🚀</p><p>&nbsp;</p><p class="medium">1) TEORIA - estude os assuntos indicados a seguir:</p><ul><li>Aula 00 - Versão ORIGINAL - Estude da pág. 5 (tópico NOÇÕES INTRODUTÓRIAS) até a pág. 21 (pare antes do tópico NATUREZA JURÍDICA DOS TRIBUTOS).</li></ul><p class="medium">2) Tenha atenção aos seguintes tópicos:</p><ul><li>Conceito de tributo; e</li><li>Diferença entre receitas originárias e derivadas.</li></ul><p class="medium">3) (OPCIONAL) Responda mentalmente as questões spoiler presentes na aba bizu.</p>`,
@@ -2240,13 +2333,16 @@ function spConfig() {
   const C = state.cfg;
   const tg = (k, on, dis) => `<button class="tgl${on ? ' on' : ''}${dis ? ' dis' : ''}" role="switch" aria-checked="${on}" data-track="configuracoes.toggle.${k}" ${dis ? 'data-sp="vo" aria-disabled="true"' : `data-sp="cfg" data-k="${k}"`}><i></i></button>`;
   const item = (ic, t, d, right) => `<div class="cf-i">${ic ? `<span class="cf-ic">${icon(ic, 20)}</span>` : ''}<div class="cf-tx"><b>${t}</b><p>${d}</p></div><div class="cf-r">${right}</div></div>`;
-  const theme = `<div class="cf-theme" role="radiogroup">${['monitor', 'moon', 'sun'].map((ic, i) => `<button class="${C.theme === i ? 'on' : ''}" role="radio" aria-checked="${C.theme === i}" data-track="configuracoes.theme.${['sistema', 'escuro', 'claro'][i]}" data-sp="theme" data-i="${i}" aria-label="${['Sistema', 'Escuro', 'Claro'][i]}">${icon(ic, 18)}</button>`).join('')}</div>`;
+  /* Seletor de tema com prévias (Figma 6044:132785): Escuro, Claro, Sistema. Índices de state.cfg.theme: 0 sistema, 1 escuro, 2 claro */
+  const thPrev = k => `<span class="th-il th-${k}"><span class="th-bar"><i></i><b></b></span><i class="th-tt"></i><span class="th-card"><i class="th-lb"></i><i class="th-ct"></i><span class="th-pg"><i></i></span><i class="th-bt"></i></span></span>`;
+  const thOpt = (i, label, prev) => `<button class="cf-th${C.theme === i ? ' on' : ''}" role="radio" aria-checked="${C.theme === i}" data-track="configuracoes.theme.${['sistema', 'escuro', 'claro'][i]}" data-sp="theme" data-i="${i}"><span class="th-pv">${prev}</span><span class="th-lbl">${label}</span></button>`;
+  const theme = `<div class="cf-theme2" role="radiogroup" aria-label="Tema">${thOpt(1, 'Escuro', `<span class="th-bg dk">${thPrev('d')}</span>`)}${thOpt(2, 'Claro', `<span class="th-bg lt">${thPrev('l')}</span>`)}${thOpt(0, 'Sistema', `<span class="th-half dk">${thPrev('d')}</span><span class="th-half lt">${thPrev('l')}</span>`)}</div>`;
   const sec = (t, body) => `<h3 class="cf-h">${t}</h3><div class="cf-box">${body}</div>`;
   return spWrap('configuracoes', `${spHead('Configurações', 'Gerencie suas preferências e personalize sua experiência.')}
     <div class="tabs-bar sp-tabs"><div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-track="configuracoes.tab.visao_geral">Visão geral</button><button class="tab" role="tab" ${VO('configuracoes.tab.assinatura')}>Assinatura</button><button class="tab" role="tab" ${VO('configuracoes.tab.termos')}>Termos e Privacidade</button></div></div>
     <div class="cf">
     ${sec('Segurança', `${item('', `<span class="cf-user"><img src="${AVATAR}" alt="">@${esc(USER.email.split('@')[0])}</span>`, 'Há 3 anos e 2 meses com a Guruja', '')}${item('mail', 'Email', esc(USER.email), `<button class="btn tertiary" ${VO('configuracoes.change_email')}>Solicitar alteração de email</button>`)}${item('key-round', 'Senha', 'Altere a senha da sua conta', `<button class="btn tertiary" ${VO('configuracoes.change_password')}>Alterar senha</button>`)}`)}
-    ${sec('Preferências', `${item('brush', 'Tema', 'Selecione o tema de sua preferência', theme)}${item('timer', 'Gestão de tempo', 'Controle seu tempo de estudo com o Cronometro e o Pomodoro', spDd('configuracoes.time_management', 'Sempre mostrar', 176))}${item('layout-grid', 'Métricas da sua meta', 'Defina como deseja ver suas métricas de desempenho em Metas', spDd('configuracoes.metrics', 'Sempre mostrar tudo', 176))}`)}
+    ${sec('Preferências', `${item('brush', 'Tema', 'Selecione o tema claro ou escuro ou use o sistema para sincronizar com o padrão utilizado do seu sistema operacional', theme)}${item('timer', 'Gestão de tempo', 'Controle seu tempo de estudo com o Cronometro e o Pomodoro', spDd('configuracoes.time_management', 'Sempre mostrar', 176))}${item('layout-grid', 'Métricas da sua meta', 'Defina como deseja ver suas métricas de desempenho em Metas', spDd('configuracoes.metrics', 'Sempre mostrar tudo', 176))}`)}
     ${sec('Notificações', `${item('message-circle', 'SMS', 'Receba alertas e códigos de verificação por mensagem de texto', tg('sms', C.sms))}${item('phone', 'WhatsApp', 'Receba lembretes e atualizações diretamente no seu WhatsApp', tg('whatsapp', C.whatsapp))}${item('newspaper', 'Newsletter', 'Receba novidades, dicas e conteúdos exclusivos por e-mail', tg('newsletter', C.newsletter))}${item('list-checks', 'Pesquisas de opinião e satisfação', 'Participe de pesquisas rápidas para nos ajudar a melhorar sua experiência', tg('pesquisas', C.pesquisas))}${item('mail-warning', 'Avisos operacionais', 'Notificações sobre manutenções, atualizações e mudanças no serviço', `<span class="sec2">Apenas quando necessário</span>${tg('avisos', true, true)}`)}`)}
     ${sec('Plataformas integradas', `${item('', 'Aplicação automática de descontos', 'Aplicar automaticamente os descontos disponíveis em compras e assinaturas feitas em plataformas integradas à Guruja', tg('descontos', C.descontos))}${item('', 'Recebimento de informações de desempenho', 'Permitir que a Guruja receba e trate seus dados de desempenho para aprofundar o conhecimento sobre você e personalizar ainda mais o seu planejamento', tg('desempenho', C.desempenho))}<p class="cf-note">As informações recebidas durante o período de vigência da autorização serão armazenadas em conformidade com a LGPD e utilizadas de acordo com a finalidade prevista em nossos termos de uso. Caso a autorização seja revogada, essa revogação produzirá efeitos apenas a partir daquele momento, não afetando as informações já recebidas anteriormente.</p>`)}
     ${sec('ID de usuário', `<div class="cf-i"><div class="cf-tx"><b>Minha ID</b></div><div class="cf-r"><span class="sec2 num cf-id">s8v98xcyv89xy-xc8vu98-xc8vx98cyv-8×87y78xcv</span><button class="btn tertiary" ${VO('configuracoes.copy_id')}>${icon('copy', 16)}Copiar</button></div></div>`)}
@@ -2327,6 +2423,17 @@ function kpiCard(key, cls, label, ico, value, scope = 'meta') {
   return `<button class="kpi ${cls}" data-track="${scope}.kpi.${key}" data-kpi="${key}"><div class="head"><span>${label}</span><span class="ico-wrap">${icon(ico)}</span></div><div class="val num">${value}</div></button>`;
 }
 function goalIcon(type) { return `<div class="goal-icon ${type}"><div><div>${icon(type === 'locked' ? 'lock-keyhole' : 'snowflake')}</div></div></div>`; }
+const LM_BANNER_IMG = 'data:image/png;base64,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';
+const LM_BANNER_KEY = 'guruja_lm_banner_dismissed';
+let lmBannerDismissed = (() => { try { return localStorage.getItem(LM_BANNER_KEY) === '1'; } catch (_) { return false; } })();
+/* Alerta na Meta: só aparece com o Modo claro ativo; o botão leva para Configurações (onde fica Preferências › Tema). */
+function lmBannerHtml() {
+  if (lmBannerDismissed || document.documentElement.dataset.theme !== 'light') return '';
+  return `<div class="lm-banner" role="status" data-region="meta.light_mode_banner"><img src="${LM_BANNER_IMG}" alt="">
+    <div class="lb-tx"><b>Chegou o Modo claro!</b><span>Acesse as configurações e selecione o modo de sua escolha.</span></div>
+    <div class="lb-act"><button class="btn tertiary lb-go" data-track="meta.light_mode_banner.go_settings" data-act="lm-banner-go">Alterar para Modo escuro</button>
+      <button class="lb-x" data-track="meta.light_mode_banner.close" data-act="lm-banner-x" aria-label="Fechar alerta">${icon('x', 16)}</button></div></div>`;
+}
 function renderMeta() {
   const vis = state.metricsVisible;
   const days = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
@@ -2355,6 +2462,7 @@ function renderMeta() {
   return `<div class="page meta${vis ? '' : ' hidden-metrics'}" data-screen="meta">
     <div class="hdr-block px">
       <div class="page-header"><h1>Boa tarde, ${esc(USER.first)}!</h1><p>Acompanhe seu progresso e veja o que falta para atingir sua meta</p></div>
+      ${lmBannerHtml()}
       <div class="cards-wrap"><div class="cards-row">${goal}${side}</div>
         <button class="link-action" data-track="meta.metrics_toggle" data-act="metrics-toggle">${icon(vis ? 'chevron-up' : 'chevron-down')}<span>${vis ? 'Ocultar métricas' : 'Mostrar métricas'}</span></button>
       </div>
@@ -2461,7 +2569,40 @@ function openIgnoreExtras() {
 const SECTIONS = [['assuntos', 'Assuntos abordados'], ['material', 'Material'], ['comandos', 'Comandos'], ['bizus', 'Bizus'], ['fixacao', 'Fixação ativa']];
 const act = { id: null, full: false, list: ACTIVITIES, source: 'meta_list' };
 const findAct = id => act.list.find(x => x.id === id) || ACTIVITIES.find(x => x.id === id) || ARQ_ROWS.find(x => x.id === id) || REF_ACTS.find(x => x.id === id);
-const secsFor = a => a.reforco ? [['reforco', 'Reforço'], ...SECTIONS] : SECTIONS;
+const secsFor = a => { const C = actContent(a); const base = C && C.ementa ? [['ementa', 'Ementa'], ...SECTIONS] : SECTIONS; return a.reforco ? [['reforco', 'Reforço'], ...base] : base; };
+/* Árvore de "Assuntos abordados" (Figma "Forms - Checkbox group" + "Tree line") */
+const TREE_SVG = {
+  first: '<path d="M11.5 5L11.5 32"/><path d="M11.5 5.5V14.5C11.5 17.8137 14.1863 20.5 17.5 20.5H26.5"/>',
+  mid: '<path d="M11.5 0L11.5 32"/><path d="M11.5 5.5V14.5C11.5 17.8137 14.1863 20.5 17.5 20.5H26.5"/>',
+  pass: '<path d="M11.5 0L11.5 32"/>',
+  last: '<path d="M11.5 5V14.5C11.5 17.8137 14.1863 20.5 17.5 20.5H26.5"/><path d="M11.5 0L11.5 12"/>',
+};
+const treeCell = k => `<span class="at-tl${k === 'last' || k === 'none' ? '' : ' cont'}">${k === 'none' ? '' : `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">${TREE_SVG[k]}</svg>`}</span>`;
+const TREE_CHEV = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function assuntosTreeOf(C) {
+  if (C.assuntosTree) return C.assuntosTree;
+  const ls = String(C.assuntos || '').split('\n').map(x => x.trim()).filter(Boolean);
+  if (!ls.length) return [];
+  return ls.length > 1 ? [[ls[0], ls.slice(1).map(x => [x])]] : [[ls[0]]];
+}
+function assuntosTreeHtml(nodes) {
+  const rows = [];
+  const walk = (list, depth, rails, pre) => list.forEach((n, i) => {
+    const [txt, kids] = n; const path = pre === '' ? String(i) : pre + '.' + i; const last = i === list.length - 1;
+    const parent = Array.isArray(kids) && kids.length > 0;
+    let cells = '';
+    if (depth > 0) { cells = rails.map(r => treeCell(r ? 'pass' : 'none')).join('') + treeCell(last ? 'last' : i === 0 ? 'first' : 'mid'); }
+    rows.push(`<div class="at-row" data-tp="${path}">${cells}<div class="at-tx">${parent ? `<button class="at-chev" data-act="atree" data-tp="${path}" data-track="activity.assuntos.toggle" aria-expanded="true" aria-label="Recolher ${esc(txt)}">${TREE_CHEV}</button>` : ''}<span class="${parent ? 'medium' : ''}">${esc(txt)}</span></div></div>`);
+    if (parent) walk(kids, depth + 1, depth > 0 ? [...rails, !last] : [], path);
+  });
+  walk(nodes, 0, [], '');
+  return `<div class="at-tree" role="tree">${rows.join('')}</div>`;
+}
+function ementaHtml(segs) {
+  const cls = { s: 'em-s', b: 'em-b', g: 'em-g' };
+  return `<div class="em-conv"><p class="em-b">Convenção visual</p><div class="em-leg"><span><span class="em-b">Negrito</span>: Nesta atividade</span><span><span class="em-s">Tachado</span>: Já abordado</span><span>Normal: Pendente</span><span><span class="em-g">Cinza</span>: Fora do Programa</span></div></div>
+    <p>${segs.map(([k, t]) => k ? `<span class="${cls[k]}">${esc(t)}</span>` : esc(t)).join('')}</p>`;
+}
 function actContent(a) {
   const id = a.reforco ? a.base : a.id;
   if (id === 'dtrib-questoes') return { ...MAIN_CONTENT, material: [MAIN_CONTENT.materialTitle, MAIN_CONTENT.materialEditora] };
@@ -2475,7 +2616,8 @@ function activityBodyHtml(a) {
       <button class="acc-btn" data-act="answer" data-q="${i + 1}" data-track="activity.answer_toggle" aria-label="Resposta">${icon(q.open ? 'chevron-up-20' : 'chevron-down-20')}</button>
       ${q.a ? `<div class="acc-body qa-body" ${q.open ? '' : 'hidden'}><span class="res">${q.r}</span>\n${esc(q.a)}</div>` : ''}</div></div>`).join('');
   const ref = a.reforco ? `<section class="sec" data-sec="reforco"><div class="ref-box g${a.grau}"><p class="medium">Reforço ${GRAU_LBL[a.grau]}</p><p>${esc(REF_TXT[a.grau])}</p></div></section>` : '';
-  return `${ref}<section class="sec" data-sec="assuntos"><p class="sec-h">Assuntos abordados</p><p class="rich">${esc(C.assuntos)}</p></section>
+  const em = C.ementa ? `<section class="sec" data-sec="ementa"><p class="sec-h">Ementa</p>${ementaHtml(C.ementa)}</section>` : '';
+  return `${ref}${em}<section class="sec" data-sec="assuntos"><p class="sec-h">Assuntos abordados</p>${assuntosTreeHtml(assuntosTreeOf(C))}</section>
     <div class="sec-sep"></div>
     <section class="sec" data-sec="material"><p class="sec-h">Material</p><p>${C.material.map(esc).join('<br>')}</p>
       <button class="link-brand" data-track="activity.material_link">Link${icon('chevron-right-16')}</button></section>
@@ -2898,6 +3040,8 @@ document.addEventListener('click', e => {
     case 'm-seg': if (state.mSeg !== t.dataset.seg) { state.mSeg = t.dataset.seg; track('tab_click', { tab: 'meta.segment.' + state.mSeg }); render(); } break;
     case 'm-timer': openTimeSheet(); break;
     case 'm-rel': infoModal('relevancia', 'Relevância', `<p class="tip-text">${esc(RELEVANCIA_TXT)}</p>`); break;
+    case 'lm-banner-go': track('light_mode_banner_clicked', { action: 'go_settings' }); go('configuracoes', 'light_mode_banner'); break;
+    case 'lm-banner-x': lmBannerDismissed = true; try { localStorage.setItem(LM_BANNER_KEY, '1'); } catch (_) {} track('light_mode_banner_clicked', { action: 'dismiss' }); refreshPage(); break;
     case 'metrics-toggle': state.metricsVisible = !state.metricsVisible; track('metrics_toggled', { visible: state.metricsVisible }); render(); break;
     case 'toggle-table': { const g = t.dataset.group; const k = g === 'principais' ? 'principaisOpen' : 'extrasOpen'; state[k] = !state[k]; track('table_toggled', { group: g, open: state[k] }); render(); break; }
     case 'col-info': if (t.dataset.col === 'relevancia') infoModal('relevancia', 'Relevância', `<p class="tip-text">${esc(RELEVANCIA_TXT)}</p>`); break;
@@ -2911,6 +3055,11 @@ document.addEventListener('click', e => {
       closeModal('confirm'); refreshPage(); break; }
     case 'close-modal': closeModal(id); break;
     case 'acc': { const box = t.closest('.accordion'); const open = box.dataset.open !== 'true'; box.dataset.open = open; box.querySelector('.acc-body').hidden = !open; box.querySelector('.acc-btn').innerHTML = icon(open ? 'chevron-up-20' : 'chevron-down-20'); break; }
+    case 'atree': { const tree = t.closest('.at-tree'); const p = t.dataset.tp; const open = t.getAttribute('aria-expanded') !== 'true';
+      t.setAttribute('aria-expanded', open); t.setAttribute('aria-label', (open ? 'Recolher ' : 'Expandir ') + t.nextElementSibling.textContent);
+      const closed = [...tree.querySelectorAll('.at-chev[aria-expanded="false"]')].map(b => b.dataset.tp + '.');
+      tree.querySelectorAll('.at-row').forEach(r => { r.hidden = closed.some(c => r.dataset.tp.startsWith(c)); });
+      track('assuntos_tree_toggled', { activity_id: act.id, node: t.nextElementSibling.textContent, path: p, open }); break; }
     case 'answer': { const box = t.closest('.accordion'); const has = box.dataset.has === 'true'; track('answer_toggle', { question: +t.dataset.q, has_content: has }); if (!has) break; const open = box.dataset.open !== 'true'; box.dataset.open = open; box.querySelector('.acc-body').hidden = !open; box.querySelector('.acc-btn').innerHTML = icon(open ? 'chevron-up-20' : 'chevron-down-20'); break; }
     case 'act-tab': { const ov = t.closest('.overlay'); const body = ov.querySelector('.act-body'); const sec = body.querySelector(`[data-sec="${t.dataset.sec}"]`);
       track('tab_click', { tab: 'activity.' + t.dataset.sec, activity_id: act.id });
@@ -3761,6 +3910,7 @@ function mMeta() {
     <div class="m-top m-px" data-region="meta.header">
       <div class="m-seg" role="tablist"><button class="${seg === 'atual' ? 'on' : ''}" role="tab" aria-selected="${seg === 'atual'}" data-track="meta.segment.atual" data-act="m-seg" data-seg="atual">Meta atual</button><button class="${seg === 'proxima' ? 'on' : ''}" role="tab" aria-selected="${seg === 'proxima'}" data-track="meta.segment.proxima" data-act="m-seg" data-seg="proxima">Próxima meta</button></div>
       <div class="m-phead"><h1>Boa tarde, ${esc(USER.first)}!</h1><p>Acompanhe seu progresso e veja o que falta para atingir sua meta</p></div>
+      ${lmBannerHtml()}
       <div class="m-cards">${cards}</div>
     </div>
     <div class="m-ptabs" role="tablist">
@@ -4675,45 +4825,44 @@ const _r = (w, h, c, rad = 1.5, extra = '') => `<i style="width:${w}px;height:${
 const IL = { k: '#000000', t: '#6b6f76', d: '#ced0d3', g: '#759d19', mu: 'rgba(206,208,211,.5)', bd: '#ced0d3' };
 function ilSidebar(active) {
   return `<div class="il-sb">${_r(26, 7, IL.g, 2)}<i style="height:4px"></i>${[24, 18, 24, 18, 24, 18, 24].map((w, i) => { const on = i === active;
-    return `<span class="il-it"${on ? ` style="background:${IL.mu}"` : ''}>${_r(5, 5, on ? IL.k : IL.d)}${_r(w, 3, on ? IL.k : IL.d)}</span>`; }).join('')}</div>`;
+    return `<span class="il-it"${on ? ` style="background:${IL.mu}"` : ''}>${_r(5, 5, on ? IL.k : IL.mu, 1.5)}${_r(w, 3, on ? IL.k : IL.mu, 1.5)}</span>`; }).join('')}</div>`;
 }
+/* Ilustração "Apresentação do light mode" (Figma 5967:52) */
 function ilMeta() {
-  const metric = c => `<span class="il-mt" style="background:${c}">${_r(26, 3, '#fff')}${_r(18, 5, '#fff', 2.5)}</span>`;
-  const side = c => `<span class="il-card il-sc">${_r(34, 3, IL.k)}<span class="il-row" style="gap:5px">${_r(16, 16, c, 8)}${_r(24, 4, IL.k, 2)}</span></span>`;
-  const act = c => `<span class="il-row" style="gap:8px">${_r(4, 4, c, 2)}${_r(52, 3, IL.k)}${_r(24, 3, IL.t)}${_r(60, 3, IL.t)}${_r(20, 6, c, 3)}</span>`;
+  const metric = c => `<span class="il-mt" style="background:${c}">${_r(26, 3, '#fff', 1.5)}${_r(18, 5, '#fff', 2.5)}</span>`;
+  const side = c => `<span class="il-card il-sc">${_r(34, 3, IL.k, 1.5)}<span class="il-row" style="gap:5px">${_r(16, 16, c, 8)}${_r(24, 4, IL.mu, 2)}</span></span>`;
+  const act = (c, w, flex) => `<span class="il-row" style="gap:8px${flex ? ';width:162px' : ''}">${_r(4, 4, c, 2)}${_r(w, 3, IL.k, 1.5)}${_r(24, 3, IL.mu, 1.5)}${flex ? `<i style="flex:1;height:3px;border-radius:1.5px;background:${IL.mu}"></i>` : _r(60, 3, IL.mu, 1.5)}${_r(20, 6, c, 3)}</span>`;
   return `<div class="il">${ilSidebar(0)}<div class="il-ct" style="gap:8px">
-    <span class="il-col" style="gap:4px">${_r(78, 7, IL.k, 3.5)}${_r(124, 3, IL.t)}</span>
-    <span class="il-row" style="gap:6px;align-items:stretch"><span class="il-card" style="width:150px;padding:8px;gap:6px">${_r(28, 3, IL.g)}${_r(60, 5, IL.k, 2.5)}
+    <span class="il-col" style="gap:4px">${_r(38, 7, IL.k, 3.5)}${_r(124, 3, IL.mu, 1.5)}</span>
+    <span class="il-row" style="gap:6px;align-items:stretch"><span class="il-card" style="width:150px;padding:8px;gap:6px">${_r(28, 3, IL.g, 1.5)}${_r(60, 5, IL.k, 2.5)}
         <span style="display:flex;width:134px;height:4px;border-radius:2px;background:${IL.mu};overflow:hidden">${_r(88, 4, IL.g, 2)}</span>
         <span class="il-col" style="gap:5px"><span class="il-row" style="gap:5px">${metric('#0284c7')}${metric('#759d19')}</span><span class="il-row" style="gap:5px">${metric('#ea580c')}${metric('#ca8a04')}</span></span></span>
-      <span class="il-col" style="width:76px;gap:6px">${side('#e2e3e5')}${side('#0284c7')}</span></span>
-    <span class="il-card" style="width:232px;padding:8px;gap:7px">${act(IL.g)}${act(IL.g)}${act('#ca8a04')}</span></div></div>`;
+      <span class="il-col" style="width:76px;gap:6px">${side(IL.mu)}${side('#0284c7')}</span></span>
+    <span class="il-card" style="width:232px;padding:8px;gap:7px">${act(IL.g, 22, 1)}${act(IL.g, 22, 1)}${act('#ca8a04', 52, 0)}</span></div></div>`;
 }
+/* Ilustração "Light mode alterado" (Figma 5967:132): Configurações › Tema com "Claro" selecionado */
 function ilConfig() {
-  const txt = (a, b) => `<span class="il-col" style="flex:1;gap:3px">${_r(a, 3, IL.k)}${_r(b, 2.5, IL.t, 1.25)}</span>`;
-  const sel = `<span class="il-row" style="gap:6px;border:1px solid #e2e3e5;border-radius:3px;padding:3px 4px">${_r(26, 2.5, IL.k, 1.25)}${_r(4, 2.5, IL.t, 1.25)}</span>`;
-  const cell = on => `<span class="il-cell${on ? ' on' : ''}"><i></i></span>`;
-  const tg = on => `<span class="il-tg${on ? ' on' : ''}"><i></i></span>`;
-  const pref = (right, ic = IL.t, hl = false) => `<span class="il-row il-pr"${hl ? ' style="background:rgba(188,239,68,.3)"' : ''}>${_r(8, 8, ic, 2)}${txt(28, 70)}${right}</span>`;
-  const notif = on => `<span class="il-row il-pr">${_r(8, 8, IL.t, 2)}${txt(24, 84)}${tg(on)}</span>`;
-  return `<div class="il">${ilSidebar(6)}<div class="il-ct il-cfg" style="gap:7px">
-    <span class="il-col" style="gap:4px">${_r(70, 7, IL.k, 3.5)}${_r(110, 3, IL.t)}</span>
-    <span class="il-row" style="gap:8px;align-items:flex-end"><span class="il-col" style="gap:3px">${_r(28, 3, IL.k)}${_r(28, 1.5, IL.g, 1)}</span>${_r(26, 3, IL.t)}${_r(34, 3, IL.t)}</span>
-    ${_r(40, 4, IL.k, 2)}
-    <span class="il-card" style="width:232px">${pref(`<span class="il-row il-seg">${cell(0)}${cell(0)}${cell(1)}</span>`, IL.k, true)}${pref(sel)}${pref(sel)}</span>
-    ${_r(36, 4, IL.k, 2)}
-    <span class="il-card" style="width:232px">${notif(1)}${notif(0)}${notif(1)}</span></div></div>`;
+  const ab = (x, y, w, h, c, rad) => `<i style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c};border-radius:${rad}px"></i>`;
+  const screen = (bg, base, bar, line) => `<span class="il-th-bg" style="background:${bg}"><span class="il-th-sc" style="background:${base}"><i style="background:${bar}"></i><b style="background:${line}"></b></span></span>`;
+  const DARK = ['#2e3033', '#0a0a0b', '#1d1f20', '#fff'], LIGHT = ['#e2e3e5', '#fff', '#f4f4f5', '#0a0a0b'];
+  const opt = (x, on, inner) => `<span class="il-th${on ? ' on' : ''}" style="left:${x}px">${inner}</span>`;
+  return `<div class="il">${ilSidebar(6)}<div class="il-ct2">
+    ${ab(16, 18, 64, 8, IL.k, 4)}${ab(16, 38, 40, 4, IL.mu, 2)}
+    <span class="il-tema">${ab(15, 15, 10, 10, IL.mu, 2)}${ab(33, 15, 40, 6, IL.k, 3)}${ab(33, 25, 120, 4, IL.mu, 2)}
+      ${opt(15, 0, screen(...DARK))}${ab(31, 87, 24, 4, IL.mu, 2)}
+      ${opt(83, 1, screen(...LIGHT))}${ab(99, 87, 24, 4, IL.k, 2)}
+      ${opt(151, 0, `<span class="il-half">${screen(...DARK)}</span><span class="il-half r">${screen(...LIGHT)}</span>`)}${ab(167, 87, 24, 4, IL.mu, 2)}</span></div></div>`;
 }
 function lmHtml(step) {
   const s1 = step === 1;
   return `<div class="modal lm" role="dialog" aria-modal="true" aria-labelledby="lm-t">
-    <div class="lm-hero">${s1 ? ilMeta() : ilConfig()}<button class="lm-x" data-track="light_intro.step${step}.close" data-apf="lm-close" aria-label="Fechar">${icon('x-20')}</button></div>
-    <div class="lm-tx"><h2 id="lm-t">${s1 ? 'Chegou o modo claro' : 'Você está no modo claro'}</h2>
+    <div class="lm-hero ${s1 ? 'h1' : 'h2'}">${s1 ? ilMeta() : ilConfig()}<button class="lm-x" data-track="light_intro.step${step}.close" data-apf="lm-close" aria-label="Fechar">${icon('x-20')}</button></div>
+    <div class="lm-tx"><h2 id="lm-t">${s1 ? 'Chegou o Modo claro' : 'Você está no Modo claro'}</h2>
       <p>${s1 ? 'Agora você pode estudar na Guruja com um visual claro. Experimente e veja qual combina mais com você.' : 'Para voltar ao modo escuro quando quiser, acesse Configurações › Preferências › Tema.'}</p></div>
     <div class="lm-foot${s1 ? '' : ' lm-foot2'}">${s1
-      ? `<button class="btn apf-go lm-go" data-track="light_intro.step1.try" data-apf="lm-try" data-autofocus>Testar modo claro</button>`
-      : `<button class="btn apf-go lm-go" data-track="light_intro.step2.keep_light" data-apf="lm-close" data-autofocus>Continuar com o light mode</button>
-         <button class="btn outline lm-go" data-track="light_intro.step2.back_to_dark" data-apf="lm-dark">Voltar para o dark mode</button>`}</div></div>`;
+      ? `<button class="btn apf-go lm-go" data-track="light_intro.step1.try" data-apf="lm-try" data-autofocus>Testar o modo claro</button>`
+      : `<button class="btn apf-go lm-go" data-track="light_intro.step2.keep_light" data-apf="lm-close" data-autofocus>Continuar com o Modo claro</button>
+         <button class="btn outline lm-go" data-track="light_intro.step2.back_to_dark" data-apf="lm-dark">Voltar para o Modo escuro</button>`}</div></div>`;
 }
 function openLightIntro() { openModal('light_mode_intro', lmHtml(1), { props: { step: 1 } }); }
 function lightIntroTry() {
